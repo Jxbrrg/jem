@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Jemilyth ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #ffb6c1, #ff69b4);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      height: 100vh;
+      font-family: sans-serif;
+      text-align: center;
+    }
+    .heart {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: red;
+      transform: rotate(45deg);
+      animation: beat 2s ease-in-out infinite;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before { top: -15px; left: 0; }
+    .heart::after { left: 15px; top: 0; }
+    @keyframes beat {
+      0%,100% {transform: rotate(45deg) scale(1);}
+      50% {transform: rotate(45deg) scale(1.5);}
+    }
+    @keyframes float {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-100px); opacity: 0; }
+    }
+    h1 { z-index: 10; }
+    #message { z-index: 10; margin-top: 20px; opacity: 0; transition: opacity 1s; font-size: 1.3rem; }
+    #btn, #btnCarta {
+      margin-top: 20px; padding: 10px 20px; font-size: 1rem; cursor: pointer;
+      z-index: 10; background: #fff; color: #ff69b4; border: none; border-radius: 10px;
+    }
+
+    /* Carta */
+    .carta {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      color: black;
+      width: 80%;
+      max-width: 400px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      z-index: 20;
+      animation: aparecer 0.8s ease;
+    }
+    @keyframes aparecer {
+      from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+      to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+    .cerrar {
+      background: #ff69b4;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    img.foto {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <h1>Para ti, Jemilyth 💖</h1>
+  <button id="btn"> Haz clic aqui </button>
+  <div id="message">Te amo hasta el ultimo bit </div>
+  <button id="btnCarta" style="display:none;">💌 Ver Carta</button>
+
+  <!-- Música -->
+  <audio id="music" src="cancion.mp3"></audio>
+
+  <!-- Carta -->
+  <div class="carta" id="carta">
+    <h2>💌 Para ti, Jemilyth</h2>
+    <p>
+     quiero empezar esta carta como todo empezo, con esta cancion que en su momento significo mucho para nosotros dos, quiero decirte tantas cosas, empezando por el hecho de que sinceramente extraño bastante lo que soliamos tener, de que solo tu y yo sabemos lo que podemos llegar a sentir y ahora que volvemos a hablar quiero aprovechar cada momento, cada segundo para estar juntos, aun recuerdo ese aquel dia que te lleve gomitas te veias tan feliz... y yo siempre buscaba eso que te sintieras comoda, que te sintieras feliz de conocerme y de que poco a poco fue avanzando para lograr una relacion y por fin ser un nosotros realmente yo nunca quise que esto solamente fuera un amor de colegio, por que no yo me enamore de ti y dije la hago mi novia y la voy a querer para siempre y eso precisamente te he estado demostrando. yo quiero que sepas de que tu nunca dejaras de ser esa mujer que me marco para siempre, de que si no hablamos yo estare ahi pendiente a tus logros y te lo he llevado demostrandotelo. y mi amor quiero hacer todo lo posible para volver a conquistarte, de volver a estar juntos, de volver a estar en tus brazos, de volver a besarte. quiero y espero ojala que tu tambien lo quieras de darnos la oportunidad de volver a estar juntos tu siempre vas a ser el amor de mi vida pase lo que pase, y cumplire todas mis promesas. cada vez que paso por ese lugar que nos ibamos despues de salir del colegio me suelo acordar de nosotros todo eso quedaria en el pasado yo quiero cambiar la historia quiero volver a escribir junto a ti nuestra historia, quiero que tengas las mismas ganas de volver que yo, solo es cuestion de tiempo quiero volver contigo Jemilyth, me volveria a enamorar de ti mil veces asi como la primera vez, ahora estamos mas grandes con otra mentalidad, mas madurez, todo estaria casi que perdecto para terminar d3 escribir todo lo bonito que vivimos y los que nos falta por escribir solo acompañame 
+      te amo un mundo Jemilyth se que esto no es mucho pero lo hago con todo el amor y sentimiento del mundo , solo quiero que volvamos a ser tu y yo.
+      <!-- Aquí tu carta completa -->
+    </p>
+    <button class="cerrar" onclick="document.getElementById('carta').style.display='none'">Cerrar</button>
+  </div>
+
+  <script>
+    const music = document.getElementById('music');
+    const btn = document.getElementById('btn');
+    const btnCarta = document.getElementById('btnCarta');
+    const msg = document.getElementById('message');
+
+    const fotos = [
+      "foto1.jpg",
+      "foto2.jpg",
+      "foto3.jpg",
+      "foto4.jpg"
+    ];
+
+    btn.addEventListener('click', () => {
+      music.play().catch(err => console.log(err));
+      btn.style.display = 'none';
+      setTimeout(()=>{ msg.style.opacity = 1; btnCarta.style.display = 'inline-block'; }, 4000);
+    });
+
+    btnCarta.addEventListener('click', () => {
+      document.getElementById('carta').style.display = 'block';
+    });
+
+    function makeHeartOrPhoto() {
+      const container = document.createElement('div');
+      container.style.position = 'absolute';
+      container.style.left = Math.random()*100 + 'vw';
+      container.style.top = Math.random()*100 + 'vh';
+      container.style.animation = `float ${2 + Math.random()*3}s linear`;
+
+      if (Math.random() > 0.5) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        container.appendChild(heart);
+      } else {
+        const img = document.createElement('img');
+        img.src = fotos[Math.floor(Math.random() * fotos.length)];
+        img.classList.add('foto');
+        container.appendChild(img);
+      }
+
+      document.body.appendChild(container);
+      setTimeout(() => container.remove(), 5000);
+    }
+
+    setInterval(makeHeartOrPhoto, 600);
+  </script>
+</body>
+</html>
